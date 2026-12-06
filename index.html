@@ -3409,7 +3409,7 @@ function buildSuratForm() {
             <div><label class="block text-xs font-bold mb-1">Acara / Hajat</label><input type="text" id="ramai_acara" value="Khajatan" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Hiburan</label><input type="text" id="ramai_hiburan" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Tempat</label><input type="text" id="ramai_tempat" value="Rumah Sendiri" class="w-full p-2.5 bg-white border rounded-lg text-sm"></div>
-            <div><label class="block text-xs font-bold mb-1">Nama Ketua RT & Ketua RW</label><input type="text" id="ramai_nama" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
+            <div><label class="block text-xs font-bold mb-1">Ketua RT & Ketua RW</label><input type="text" id="ramai_rtrw" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
         </div>`;
     } else if (jenis === 'usaha_tani') {
         extra = `<div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 bg-lime-50/80 p-4 rounded-2xl border border-lime-200 mb-2">
@@ -3801,8 +3801,8 @@ function generateSuratPreview() {
         const acara = document.getElementById('ramai_acara')?.value || '';
         const hiburan = document.getElementById('ramai_hiburan')?.value || '';
         const tempat = document.getElementById('ramai_tempat')?.value || 'Rumah Sendiri';
-        const nama = document.getElementById('ramai_nama')?.value || '';
         const rtrw = document.getElementById('ramai_rtrw')?.value || '';
+        const wilayahrt = document.getElementById('ramai_wilayahrtrw')?.value || '';
 
         html = `<div class="print-page font-[Times] px-8 pt-2 text-[14px] leading-relaxed text-justify text-black">
             ${kopHtml}
@@ -3840,8 +3840,8 @@ function generateSuratPreview() {
                 <div class="w-64">
                     <p>Mengetahui,</p>
                     <p class="font-bold uppercase mb-16">KETUA RT & KETUA RW</p>
-                    <p class="font-bold underline uppercase">${nama}</p>
-                    <p class="text-xs font-semibold">${rtrw}</p>
+                    <p class="text-xs font-bold underline uppercase">${rtrw}</p>
+                    <p class="font-bold uppercase">RT.0_____RW.0_____</p>
                 </div>
                 <div class="w-64">
                     <p>Keboledan, ${tglSurat}</p>
