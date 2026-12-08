@@ -695,7 +695,7 @@ function buildBarcodeFooterBlock(nomorSurat, noKk, tglSurat) {
     }
     return `<div class="mt-3 flex flex-col items-start">
         <div class="text-[11px] font-semibold text-black mb-0.5">No. KK : <span class="font-bold tracking-wide">${noKk || '-'}</span></div>
-        <img src="${imgData}" alt="Barcode ${barcodeVal}" style="height: 46px; width: auto; max-width: 220px;" />
+        <img src="${imgData}" alt="Barcode ${barcodeVal}" style="height: 40px; width: auto; max-width: 140px;" />
     </div>`;
 }
 
@@ -3409,7 +3409,7 @@ function buildSuratForm() {
             <div><label class="block text-xs font-bold mb-1">Acara / Hajat</label><input type="text" id="ramai_acara" value="Khajatan" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Hiburan</label><input type="text" id="ramai_hiburan" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Tempat</label><input type="text" id="ramai_tempat" value="Rumah Sendiri" class="w-full p-2.5 bg-white border rounded-lg text-sm"></div>
-            <div><label class="block text-xs font-bold mb-1">Ketua RT & Ketua RW</label><input type="text" id="ramai_rtrw" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
+            <div><label class="block text-xs font-bold mb-1">Ketua RT. 0 _____  &  Ketua RW. 0_____</label><input type="text" id="ramai_rtrw" value="" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
         </div>`;
     } else if (jenis === 'usaha_tani') {
         extra = `<div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 bg-lime-50/80 p-4 rounded-2xl border border-lime-200 mb-2">
@@ -3418,8 +3418,8 @@ function buildSuratForm() {
             <div><label class="block text-xs font-bold mb-1">Tanggal Surat</label><input type="text" id="tani_tgl_surat" value="14 Desember 2026" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Jenis Usaha / Bidang</label><input type="text" id="tani_jenis" value="PERTANIAN BAWANG MERAH" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
             <div><label class="block text-xs font-bold mb-1">Lokasi Usaha</label><input type="text" id="tani_lokasi" value="DESA KEBOLEDAN" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
-            <div><label class="block text-xs font-bold mb-1">Lama Usaha</label><input type="text" id="tani_lama" value="2020 S/D SEKARANG" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
-            <div><label class="block text-xs font-bold mb-1">Keperluan Surat</label><input type="text" id="tani_keperluan" value="PERMOHONAN KREDIT PADA BANK BRI" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
+            <div><label class="block text-xs font-bold mb-1">Lama Usaha</label><input type="text" id="tani_lama" value="   tahun" class="w-full p-2.5 bg-white border rounded-lg text-sm font-semibold"></div>
+            <div><label class="block text-xs font-bold mb-1">Keperluan Surat</label><input type="text" id="tani_keperluan" value="PERMOHONAN PINJAMAN / KREDIT PADA BANK BRI" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold"></div>
             <div class="col-span-2"><label class="block text-xs font-bold mb-1">Penanda Tangan Desa</label>
                 <select id="tani_ttd_role" class="w-full p-2.5 bg-white border rounded-lg text-sm font-bold">
                     <option value="SEKDES">a.n. Kepala Desa Keboledan — SEKDES (MASHARUDIN)</option>
@@ -3838,17 +3838,20 @@ function generateSuratPreview() {
 
             <div class="flex justify-between text-center text-[13.5px] px-2 mt-6">
                 <div class="w-64">
-                    <p>Mengetahui,</p>
-                    <p class="font-bold uppercase mb-16">KETUA RT & KETUA RW</p>
-                    <p class="text-xs font-bold underline uppercase">${rtrw}</p>
-                    <p class="font-bold uppercase">RT.0_____RW.0_____</p>
+                    <p>DESA KEBOLEDAN KEC. WANASARI</p>
+                    <p>MENGETAHUI;</p>
+                    <p class="font-bold uppercase mb-16">KETUA RT. 0_____KETUA RW. 0____</p>
+                    <p class="font-bold uppercase tracking-widest">${rtrw}</p>
+                    <p class="font-bold uppercase">_______________________</p>
                 </div>
                 <div class="w-64">
                     <p>Keboledan, ${tglSurat}</p>
+                    <p>MENGETAHUI;</p>
                     <p class="font-bold uppercase">${ttd === 'MASHARUDIN' ? 'a.n. KEPALA DESA KEBOLEDAN' : 'KEPALA DESA KEBOLEDAN'}</p>
                     ${ttd === 'MASHARUDIN' ? '<p class="font-bold uppercase">Sekretaris Desa</p>' : ''}
                     <div class="h-16"></div>
-                    <p class="font-bold underline uppercase tracking-widest">${ttd}</p>
+                    <p class="font-bold uppercase tracking-widest">${ttd}</p>
+                    <p class="font-bold uppercase">_______________________</p>
                 </div>
             </div>
         </div>`;
